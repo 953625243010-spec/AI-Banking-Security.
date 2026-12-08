@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Transaction History - Shadow Wallet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="dashboard.html" class="btn btn-secondary"><i class="fa-solid fa-house"></i> Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout" style="grid-template-columns:1fr; max-width:1000px; padding-top:calc(var(--nav-height) + 40px);">
+    
+    <!-- Live Geolocation Telemetry Banner -->
+    <div class="glass-panel" style="padding:14px 20px; border-color:rgba(0, 240, 255, 0.3); margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="live-location-dot"></div>
+        <span style="font-size:0.85rem; color:var(--text-muted);">Real Account Location GPS:</span>
+        <span style="font-family:var(--font-mono); font-weight:700; color:var(--accent-cyan);" class="live-gps-coords">37.7749° N, 122.4194° W</span>
+      </div>
+      <a href="#" target="_blank" class="live-gps-link btn btn-secondary" style="padding:4px 12px; font-size:0.75rem;"><i class="fa-solid fa-map-location-dot"></i> View GPS Map</a>
+    </div>
+
+    <div class="glass-panel" style="padding:32px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+        <div>
+          <h2><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-cyan);"></i> Verified Real Transactions</h2>
+          <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Official ledger records for Alex Mercer</p>
+        </div>
+
+        <button class="btn btn-primary" id="exportPdfBtn">
+          <i class="fa-solid fa-file-export"></i> Export Statement
+        </button>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div style="margin-bottom:24px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <input type="text" id="historySearch" class="form-control" placeholder="Search by recipient, category, or keyword...">
+        </div>
+      </div>
+
+      <!-- Transaction List Container -->
+      <div class="txn-list" id="historyTxnContainer">
+        <!-- Rendered by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

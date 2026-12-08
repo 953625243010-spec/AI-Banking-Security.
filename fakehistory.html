@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History - Shadow Wallet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="shadow.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="shadow.html" class="btn btn-secondary"><i class="fa-solid fa-house"></i> Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout" style="grid-template-columns:1fr; max-width:1000px; padding-top:calc(var(--nav-height) + 40px);">
+    
+    <!-- Live Geolocation Telemetry Banner (Decoy Mode) -->
+    <div class="glass-panel" style="padding:14px 20px; border-color:rgba(255, 0, 85, 0.4); margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="live-location-dot" style="background:var(--accent-red); box-shadow:0 0 10px var(--accent-red);"></div>
+        <span style="font-size:0.85rem; color:var(--accent-red); font-weight:600;">Stealth Beacon GPS Telemetry:</span>
+        <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-main);" class="live-gps-coords">37.7749° N, 122.4194° W</span>
+      </div>
+      <a href="#" target="_blank" class="live-gps-link btn btn-secondary" style="padding:4px 12px; font-size:0.75rem; border-color:var(--accent-red); color:var(--accent-red);"><i class="fa-solid fa-map-location-dot"></i> Stealth Map</a>
+    </div>
+
+    <div class="glass-panel" style="padding:32px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+        <div>
+          <h2><i class="fa-solid fa-receipt" style="color:var(--accent-cyan);"></i> Account Statements & Transactions</h2>
+          <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Recent consumer payment records</p>
+        </div>
+
+        <button class="btn btn-secondary" id="exportPdfBtn">
+          <i class="fa-solid fa-download"></i> Export Statement
+        </button>
+      </div>
+
+      <!-- Search Controls -->
+      <div style="margin-bottom:24px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <input type="text" id="historySearch" class="form-control" placeholder="Filter transactions...">
+        </div>
+      </div>
+
+      <!-- Decoy Transaction List Container -->
+      <div class="txn-list" id="historyTxnContainer">
+        <!-- Rendered dynamically from sw_fake_txns by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

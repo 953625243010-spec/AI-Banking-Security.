@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Threat Scanning & Stealth SOS - Shadow Wallet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fullscreen Threat Analysis Portal -->
+  <div class="sos-container">
+    <div class="glass-panel sos-card">
+      
+      <!-- Top Alert Header -->
+      <div class="sos-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="assets/logo.png" alt="Shadow Shield" style="width:42px; height:42px;">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:700;">AI SECURITY TELEMETRY SCANNER</h2>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Real-Time Biometric & Behavioral Threat Analysis</div>
+          </div>
+        </div>
+        <div class="threat-badge">
+          <i class="fa-solid fa-triangle-exclamation"></i> THREAT LEVEL: HIGH
+        </div>
+      </div>
+
+      <!-- Radar Scanner Visualizer -->
+      <div class="radar-box">
+        <div class="radar-sweep"></div>
+        <div class="radar-center">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+      </div>
+
+      <!-- Real-Time Terminal Log Feed -->
+      <div class="terminal-feed" id="sosTerminal">
+        <!-- Lines injected dynamically by script.js -->
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="sos-progress-container">
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:6px; font-family:var(--font-mono);">
+          <span>SECURITY PROTOCOL INITIALIZATION</span>
+          <span>STEALTH REDIRECT EN-ROUTE</span>
+        </div>
+        <div class="sos-progress-bar">
+          <div class="sos-progress-fill" id="sosProgressFill"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

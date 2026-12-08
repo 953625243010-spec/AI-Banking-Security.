@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Wallet - Next-Gen Banking Security & Duress Protection</title>
+  <meta name="description" content="Shadow Wallet is an AI-powered banking security wallet protecting users during forced transactions with stealth duress PINs and silent SOS alerts.">
+  
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#features" class="nav-link"><i class="fa-solid fa-shield-halved"></i> Features</a></li>
+      <li><a href="#demo" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Live Demo</a></li>
+      <li><a href="#about" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme">
+        <div class="theme-toggle-knob"></div>
+      </div>
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="register.html" class="btn btn-primary btn-glow">Register</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-atom"></i> AI-Powered Banking Security Standard
+      </div>
+      <h1 class="hero-title">Banking Security That Protects You Under Duress</h1>
+      <p class="hero-desc">
+        Shadow Wallet introduces revolutionary dual-PIN security. Enter your normal PIN for full vault access, or enter your Emergency PIN under threat to spawn a hyper-realistic fake wallet while silently broadcasting SOS telemetry to law enforcement.
+      </p>
+
+      <div class="hero-cta">
+        <a href="register.html" class="btn btn-primary btn-glow">
+          <i class="fa-solid fa-vault"></i> Create Secure Wallet
+        </a>
+        <a href="login.html" class="btn btn-secondary">
+          <i class="fa-solid fa-key"></i> Launch Login Portal
+        </a>
+      </div>
+    </div>
+
+    <!-- Holographic Shield Graphic -->
+    <div class="hero-visual">
+      <div class="shield-container">
+        <div class="shield-ring"></div>
+        <div class="shield-core">
+          <i class="fa-solid fa-user-shield"></i>
+          <div class="shield-text">SHADOW SHIELD</div>
+          <div style="font-size:0.75rem; color:var(--accent-emerald); font-family:var(--font-mono);">SYSTEM NOMINAL</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Grid -->
+  <section id="features" class="section">
+    <h2 class="section-title">Futuristic Security Architecture</h2>
+    <p class="section-subtitle">Engineered to prevent financial coercion and physical robbery silently</p>
+
+    <div class="features-grid">
+      <div class="glass-panel feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-fingerprint"></i>
+        </div>
+        <h3>Dual-PIN Auth Engine</h3>
+        <p>Distinguishes normal operations (PIN 2580) from forced duress (PIN 1470) instantly without alerting external threats.</p>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <h3>AI Threat Detection</h3>
+        <p>Analyzes keystroke dynamics, micro-tremors, and voice stress patterns to evaluate coercion risk in real-time.</p>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-satellite-dish"></i>
+        </div>
+        <h3>Silent SOS Beacon</h3>
+        <p>Broadcasts encrypted GPS coordinates, device telemetry, and timestamp logs directly to emergency dispatchers.</p>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-mask"></i>
+        </div>
+        <h3>Stealth Decoy Environment</h3>
+        <p>Renders a pixel-perfect fake wallet with plausible balances and transaction histories so attackers leave satisfied.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Demo Simulator Section -->
+  <section id="demo" class="section">
+    <div class="glass-panel demo-box">
+      <h2><i class="fa-solid fa-vial-virus" style="color:var(--accent-cyan);"></i> Dual-PIN Logic Simulator</h2>
+      <p style="color: var(--text-muted); margin-top: 8px;">
+        Experience how Shadow Wallet handles normal vs emergency logins in real-time.
+      </p>
+
+      <div class="pin-demo-row">
+        <div class="pin-card normal">
+          <i class="fa-solid fa-lock-open" style="font-size:2rem; color:var(--accent-cyan);"></i>
+          <div class="pin-code">2580</div>
+          <h4>Normal Security PIN</h4>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">Opens Real Wallet (₹84,950.00)</p>
+          <a href="login.html" class="btn btn-secondary" style="margin-top:16px; width:100%;">Test Normal Login</a>
+        </div>
+
+        <div class="pin-card duress">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size:2rem; color:var(--accent-red);"></i>
+          <div class="pin-code">1470</div>
+          <h4>Emergency Duress PIN</h4>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">Triggers Silent SOS & Decoy Wallet (₹1,420.50)</p>
+          <a href="login.html" class="btn btn-danger" style="margin-top:16px; width:100%;">Test Duress Emergency</a>
+        </div>
+      </div>
+
+      <!-- Fingerprint Biometric Demo Bar -->
+      <div style="margin-top:24px; padding:20px; background:rgba(0,240,255,0.05); border:1px solid var(--glass-border); border-radius:var(--radius-md); text-align:center;">
+        <h4 style="color:var(--accent-cyan); margin-bottom:6px;"><i class="fa-solid fa-fingerprint"></i> Biometric Fingerprint Hardware Authentication</h4>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">Scan index finger or duress finger to authenticate instantly without typing PINs.</p>
+        <a href="login.html" class="btn btn-primary btn-glow" style="font-size:0.85rem;"><i class="fa-solid fa-fingerprint"></i> Try Fingerprint Biometrics Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="glass-panel" style="padding: 40px; max-width: 900px; margin: 0 auto; text-align: center;">
+      <h2 style="font-size:2rem; margin-bottom:16px;">About Shadow Wallet</h2>
+      <p style="color:var(--text-muted); line-height:1.7; font-size:0.95rem;">
+        Developed for hackathon innovation, Shadow Wallet solves a critical vulnerability in modern digital finance: physical duress. Traditional banking apps expose full wealth when unlocked. Shadow Wallet gives users a stealth safety valve—protecting their actual assets, documenting forensic evidence, and sending silent help without putting their safety at risk.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>
+      <strong>SHADOW WALLET</strong> &copy; 2026. Hackathon Security Project.
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="login.html">Login Portal</a>
+      <a href="register.html">Create Account</a>
+      <a href="sos.html">AI Threat Radar</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

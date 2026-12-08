@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile & Security - Shadow Wallet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="dashboard.html" class="btn btn-secondary"><i class="fa-solid fa-house"></i> Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout" style="grid-template-columns: 320px 1fr; padding-top:calc(var(--nav-height) + 40px);">
+    
+    <!-- Profile Sidebar Card -->
+    <aside style="display:flex; flex-direction:column; gap:24px;">
+      <div class="glass-panel user-profile-card">
+        <div class="avatar-wrapper">
+          <img src="assets/avatar.png" alt="User Avatar" class="user-avatar">
+        </div>
+        <h3 class="user-name user-name-field">Alex Mercer</h3>
+        <div class="user-tier">Titanium Security Member</div>
+        <div class="wallet-id-badge wallet-id-field" style="margin-top:10px;">SHADOW-9842-1029-X</div>
+        
+        <div style="margin-top:20px;">
+          <a href="login.html" class="btn btn-danger" style="width:100%; font-size:0.85rem;"><i class="fa-solid fa-power-off"></i> Logout Vault</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Settings Main Panel -->
+    <main style="display:flex; flex-direction:column; gap:30px;">
+      
+      <!-- Personal Information -->
+      <div class="glass-panel" style="padding:32px;">
+        <h3 style="margin-bottom:20px;"><i class="fa-solid fa-user" style="color:var(--accent-cyan);"></i> Personal Details</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="pfName" class="form-control" value="Alex Mercer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="pfEmail" class="form-control" value="alex.mercer@shadow.sec">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Primary Phone Number</label>
+            <input type="text" id="pfPhone" class="form-control" value="+1 (555) 019-2834">
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:var(--accent-red);"><i class="fa-solid fa-phone-volume"></i> Emergency Contact Phone</label>
+            <input type="text" id="pfEmergencyPhone" class="form-control form-control-mono" value="+1 (555) 911-0911">
+            <span style="font-size:0.75rem; color:var(--text-muted);">Receives instant alert telemetry during forced/fake account transfers</span>
+          </div>
+        </div>
+
+        <button id="saveProfileBtn" class="btn btn-secondary">Save Profile Info</button>
+      </div>
+
+      <!-- Live Geolocation Telemetry Card -->
+      <div class="glass-panel" style="padding:32px; border-color:rgba(0,240,255,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 style="margin:0;"><i class="fa-solid fa-location-crosshairs" style="color:var(--accent-cyan);"></i> Live Device Geolocation Status</h3>
+          <button id="refreshGpsBtn" class="btn btn-secondary" style="padding:8px 16px; font-size:0.8rem;"><i class="fa-solid fa-rotate-right"></i> Refresh GPS</button>
+        </div>
+        
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; font-size:0.9rem;">
+          <div style="padding:14px; background:rgba(0,0,0,0.3); border-radius:10px;">
+            <div style="font-size:0.78rem; color:var(--text-muted);">CURRENT LIVE COORDINATES</div>
+            <div style="font-family:var(--font-mono); font-weight:700; color:var(--accent-cyan); font-size:1.1rem; margin-top:4px;" class="live-gps-coords">37.7749° N, 122.4194° W</div>
+          </div>
+          <div style="padding:14px; background:rgba(0,0,0,0.3); border-radius:10px;">
+            <div style="font-size:0.78rem; color:var(--text-muted);">GPS ACCURACY / MAP LINK</div>
+            <div style="margin-top:6px; display:flex; gap:12px; align-items:center;">
+              <span class="live-gps-accuracy" style="color:var(--accent-emerald); font-weight:600;">±15m</span>
+              <a href="#" target="_blank" class="live-gps-link btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual-PIN Security Settings -->
+      <div class="glass-panel" style="padding:32px;">
+        <h3 style="margin-bottom:8px;"><i class="fa-solid fa-shield-cat" style="color:var(--accent-cyan);"></i> Dual-PIN Security Controls</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:20px;">
+          Configure your Normal PIN for real access vs Emergency Duress PIN for silent threat dispatches.
+        </p>
+
+        <form id="securityPinForm">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+            <div class="form-group">
+              <label class="form-label" style="color:var(--accent-cyan);">Normal Security PIN</label>
+              <input type="password" id="pfNormalPin" class="form-control form-control-mono" maxlength="4" value="2580">
+              <span style="font-size:0.75rem; color:var(--text-muted);">Current default: 2580</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" style="color:var(--accent-red);">Emergency Duress PIN</label>
+              <input type="password" id="pfEmergencyPin" class="form-control form-control-mono" maxlength="4" value="1470">
+              <span style="font-size:0.75rem; color:var(--text-muted);">Current default: 1470</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-glow" style="margin-top:10px;">
+            <i class="fa-solid fa-key"></i> Update Security PINs
+          </button>
+        </form>
+      </div>
+
+      <!-- Biometric Fingerprint Sensor Calibration -->
+      <div class="glass-panel" style="padding:32px; border-color:rgba(0,255,157,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h3 style="margin:0; color:var(--accent-emerald);"><i class="fa-solid fa-fingerprint"></i> Biometric Fingerprint Hardware</h3>
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Status: <strong style="color:var(--accent-emerald);">Calibrated & Ready</strong></p>
+          </div>
+          <button type="button" id="pfTestFingerprintBtn" class="btn btn-secondary" style="border-color:var(--accent-emerald); color:var(--accent-emerald);">
+            <i class="fa-solid fa-vial"></i> Test Fingerprint Sensor
+          </button>
+        </div>
+      </div>
+
+      <!-- Security Audit Log -->
+      <div class="glass-panel" style="padding:32px;">
+        <h3 style="margin-bottom:16px;"><i class="fa-solid fa-list-check" style="color:var(--accent-cyan);"></i> Security Activity Logs</h3>
+        <div style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:10px;">
+          <div style="padding:10px; background:rgba(0,0,0,0.3); border-radius:8px; display:flex; justify-content:space-between;">
+            <span>[2026-08-04 21:05] Biometric Session Verified (IP: 192.168.1.42)</span>
+            <span style="color:var(--accent-emerald);">Success</span>
+          </div>
+          <div style="padding:10px; background:rgba(0,0,0,0.3); border-radius:8px; display:flex; justify-content:space-between;">
+            <span>[2026-08-04 18:22] Money Transfer ₹450.00 Authorized</span>
+            <span style="color:var(--accent-emerald);">Success</span>
+          </div>
+          <div style="padding:10px; background:rgba(0,0,0,0.3); border-radius:8px; display:flex; justify-content:space-between;">
+            <span>[2026-08-03 14:10] Emergency Duress Simulation Armed (PIN 1470)</span>
+            <span style="color:var(--accent-amber);">Armed</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 🖐️ FINGERPRINT BIOMETRIC SENSOR MODAL -->
+  <div class="modal-overlay" id="fingerprintModal">
+    <div class="glass-panel modal-content" style="text-align:center; max-width:480px;">
+      <h3 style="margin-bottom:6px;"><i class="fa-solid fa-fingerprint" style="color:var(--accent-cyan);"></i> Fingerprint Biometric Sensor</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Place index finger on sensor or select scan profile:</p>
+
+      <div class="fingerprint-sensor-wrapper" id="sensorPad">
+        <i class="fa-solid fa-fingerprint fingerprint-icon-lg" id="fpIcon"></i>
+        <div class="fingerprint-laser-line"></div>
+      </div>
+
+      <div id="fpStatusText" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent-cyan); margin-bottom:20px;">
+        Touch Sensor to Scan Fingerprint...
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+        <button type="button" class="btn btn-secondary" id="fpScanNormal" style="font-size:0.8rem; border-color:var(--accent-cyan); color:var(--accent-cyan);">
+          <i class="fa-solid fa-check"></i> Normal Fingerprint Scan
+        </button>
+        <button type="button" class="btn btn-secondary" id="fpScanEmergency" style="font-size:0.8rem; border-color:var(--accent-red); color:var(--accent-red);">
+          <i class="fa-solid fa-triangle-exclamation"></i> Duress Fingerprint Scan
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" onclick="document.getElementById('fingerprintModal').classList.remove('active');">Close Biometrics</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

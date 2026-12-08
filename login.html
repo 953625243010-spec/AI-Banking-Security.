@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Shadow Wallet Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="glass-panel auth-card">
+      <div class="auth-header">
+        <img src="assets/logo.png" alt="Shadow Logo">
+        <h2 class="auth-title">Authenticate Vault</h2>
+        <p class="auth-subtitle">Enter your user credentials and Security PIN</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="loginUsername" class="form-control" value="alex" required placeholder="Enter username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-control" value="password123" required placeholder="Enter password">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            Security PIN
+            <span style="font-size:0.75rem; color:var(--accent-cyan);"><i class="fa-solid fa-shield"></i> Dual-Mode PIN</span>
+          </label>
+          <input type="password" id="loginPin" class="form-control form-control-mono" maxlength="4" placeholder="••••" required>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:0.85rem;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--text-muted);">
+            <input type="checkbox" checked style="accent-color: var(--accent-cyan);"> Remember me
+          </label>
+          <a href="#" onclick="showToast('Forgot password reset link sent to registered email', 'info'); return false;">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-glow" style="width:100%;">
+          <i class="fa-solid fa-lock-open"></i> Authorize Entry
+        </button>
+
+        <!-- Biometric Fingerprint Scan Button -->
+        <div style="margin-top:14px;">
+          <button type="button" id="loginFingerprintBtn" class="btn btn-secondary" style="width:100%; border-color:var(--accent-cyan); color:var(--accent-cyan);">
+            <i class="fa-solid fa-fingerprint" style="font-size:1.2rem;"></i> Quick Fingerprint Biometric Login
+          </button>
+        </div>
+      </form>
+
+      <!-- Hackathon Judge Quick Credentials Helper Box -->
+      <div style="margin-top:24px; padding:16px; background:rgba(0,240,255,0.05); border:1px dashed var(--glass-border); border-radius:var(--radius-md); font-size:0.82rem;">
+        <div style="font-weight:700; color:var(--accent-cyan); margin-bottom:6px;"><i class="fa-solid fa-circle-info"></i> Demo Verification Pins & Fingerprints:</div>
+        <div style="display:flex; justify-content:space-between; margin-top:4px;">
+          <span>Normal PIN: <strong style="color:var(--accent-cyan);">2580</strong> (Real Wallet)</span>
+          <span>Emergency PIN: <strong style="color:var(--accent-red);">1470</strong> (Duress SOS)</span>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        Need a new vault? <a href="register.html">Register Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🖐️ FINGERPRINT BIOMETRIC AUTHENTICATION MODAL -->
+  <div class="modal-overlay" id="fingerprintModal">
+    <div class="glass-panel modal-content" style="text-align:center; max-width:480px;">
+      <h3 style="margin-bottom:6px;"><i class="fa-solid fa-fingerprint" style="color:var(--accent-cyan);"></i> Fingerprint Biometric Sensor</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Place index finger on sensor or select scan profile:</p>
+
+      <div class="fingerprint-sensor-wrapper" id="sensorPad">
+        <i class="fa-solid fa-fingerprint fingerprint-icon-lg" id="fpIcon"></i>
+        <div class="fingerprint-laser-line"></div>
+      </div>
+
+      <div id="fpStatusText" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent-cyan); margin-bottom:20px;">
+        Touch Sensor to Scan Fingerprint...
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+        <button type="button" class="btn btn-secondary" id="fpScanNormal" style="font-size:0.8rem; border-color:var(--accent-cyan); color:var(--accent-cyan);">
+          <i class="fa-solid fa-check"></i> Normal Fingerprint (PIN 2580)
+        </button>
+        <button type="button" class="btn btn-secondary" id="fpScanEmergency" style="font-size:0.8rem; border-color:var(--accent-red); color:var(--accent-red);">
+          <i class="fa-solid fa-triangle-exclamation"></i> Duress Fingerprint (PIN 1470)
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" onclick="document.getElementById('fingerprintModal').classList.remove('active');">Cancel Biometrics</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

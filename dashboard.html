@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Wallet Dashboard - Shadow Wallet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="profile.html" style="display:flex; align-items:center; gap:10px; color:var(--text-main);">
+        <img src="assets/avatar.png" alt="Avatar" style="width:36px; height:36px; border-radius:50%; border:1px solid var(--accent-cyan);">
+        <span class="user-name-field" style="font-size:0.9rem; font-weight:600;">Alex Mercer</span>
+      </a>
+      <a href="login.html" class="btn btn-secondary" style="padding: 8px 16px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard Container -->
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <div class="glass-panel user-profile-card">
+        <div class="avatar-wrapper">
+          <img src="assets/avatar.png" alt="User Avatar" class="user-avatar">
+          <div class="status-badge" title="Real Biometric Session Active"></div>
+        </div>
+        <h3 class="user-name user-name-field">Alex Mercer</h3>
+        <div class="user-tier">Titanium Security Tier</div>
+        <div class="wallet-id-badge wallet-id-field">SHADOW-9842-1029-X</div>
+      </div>
+
+      <div class="glass-panel" style="padding:16px;">
+        <ul class="sidebar-menu">
+          <li class="menu-item active"><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Real Vault Overview</a></li>
+          <li class="menu-item"><a href="transfer.html"><i class="fa-solid fa-paper-plane"></i> Transfer Money</a></li>
+          <li class="menu-item"><a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> Transaction History</a></li>
+          <li class="menu-item"><a href="profile.html"><i class="fa-solid fa-user-gear"></i> Profile & Security</a></li>
+        </ul>
+      </div>
+
+      <!-- Real Time Security Shield Widget -->
+      <div class="glass-panel" style="padding:20px; border-color: rgba(0, 255, 157, 0.3);">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px; color:var(--accent-emerald);">
+          <i class="fa-solid fa-shield-halved" style="font-size:1.4rem;"></i>
+          <strong style="font-size:0.9rem;">AI Threat Shield</strong>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
+          Status: <span style="color:var(--accent-emerald); font-weight:600;">NOMINAL</span><br>
+          0 Threats Detected. Normal PIN (2580) active.
+        </p>
+      </div>
+
+      <!-- Live GPS Location Telemetry Sidebar Widget -->
+      <div class="glass-panel" style="padding:16px 20px; border-color: rgba(0, 240, 255, 0.3); margin-top:16px;">
+        <div style="display:flex; align-items:center; gap:10px; color:var(--accent-cyan); margin-bottom:6px;">
+          <div class="live-location-dot"></div>
+          <strong style="font-size:0.85rem;">Live Device Location</strong>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-main);" class="live-gps-coords">37.7749° N, 122.4194° W</div>
+        <div style="margin-top:6px;"><a href="#" target="_blank" class="live-gps-link" style="font-size:0.75rem; color:var(--accent-cyan);"><i class="fa-solid fa-map-location-dot"></i> View Live Map</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-main">
+
+      <!-- Live GPS Geolocation Header Card -->
+      <div class="glass-panel" style="padding:16px 24px; border-color:rgba(0, 240, 255, 0.3); margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="live-location-dot"></div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Real Account Live GPS Telemetry</div>
+            <div style="font-family:var(--font-mono); font-size:1.05rem; font-weight:700; color:var(--accent-cyan);" class="live-gps-coords">37.7749° N, 122.4194° W</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="live-gps-accuracy" style="font-size:0.8rem; color:var(--accent-emerald); font-weight:600;">±15m GPS Lock</span>
+          <a href="#" target="_blank" class="live-gps-link btn btn-secondary" style="padding:6px 14px; font-size:0.8rem;"><i class="fa-solid fa-map-location-dot"></i> Live Map</a>
+          <a href="#" target="_blank" class="live-gps-directions-link btn btn-primary" style="padding:6px 14px; font-size:0.8rem;"><i class="fa-solid fa-diamond-turn-right"></i> Get Map Directions</a>
+        </div>
+      </div>
+      
+      <!-- Balance Cards Row -->
+      <div class="balance-grid">
+        <!-- Balance Panel -->
+        <div class="glass-panel balance-card">
+          <div>
+            <div class="balance-header">
+              <span class="balance-label">Total Real Account Balance</span>
+              <button class="eye-btn" id="toggleBalanceBtn" title="Hide/Show Balance">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <div class="balance-amount" id="balanceAmount">₹84,950.00</div>
+          </div>
+
+          <div class="balance-footer">
+            <span class="gain-tag"><i class="fa-solid fa-arrow-trend-up"></i> +14.2% this month</span>
+            <span style="color:var(--text-muted);">Account #: <span class="account-no-field">8839-4410-9281</span></span>
+          </div>
+        </div>
+
+        <!-- 3D Card Visualizer -->
+        <div class="glass-panel virtual-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; font-size:0.9rem; letter-spacing:1px;">SHADOW PLATINUM</span>
+            <i class="fa-solid fa-wifi" style="transform:rotate(90deg); color:var(--accent-cyan);"></i>
+          </div>
+
+          <div class="chip-icon"></div>
+
+          <div class="card-number">•••• •••• •••• 9281</div>
+
+          <div class="card-details">
+            <div>
+              <div>CARD HOLDER</div>
+              <div class="card-holder user-name-field">Alex Mercer</div>
+            </div>
+            <div>
+              <div>EXPIRES</div>
+              <div style="color:#fff; font-weight:600;">08/29</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons Grid -->
+      <div class="quick-actions" style="grid-template-columns: repeat(5, 1fr);">
+        <a href="transfer.html" class="glass-panel glass-panel-interactive action-btn">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          <span>Transfer</span>
+        </a>
+        <div class="glass-panel glass-panel-interactive action-btn" onclick="document.getElementById('fingerprintModal').classList.add('active');">
+          <i class="fa-solid fa-fingerprint" style="color:var(--accent-cyan);"></i>
+          <span>Fingerprint</span>
+        </div>
+        <div class="glass-panel glass-panel-interactive action-btn" onclick="document.getElementById('qrModal').classList.add('active');">
+          <i class="fa-solid fa-qrcode"></i>
+          <span>Receive QR</span>
+        </div>
+        <div class="glass-panel glass-panel-interactive action-btn" onclick="document.getElementById('scanCameraModal').classList.add('active');">
+          <i class="fa-solid fa-camera"></i>
+          <span>Scan QR</span>
+        </div>
+        <a href="history.html" class="glass-panel glass-panel-interactive action-btn">
+          <i class="fa-solid fa-receipt"></i>
+          <span>History</span>
+        </a>
+      </div>
+
+      <!-- Recent Real Transactions Section -->
+      <div>
+        <div class="section-header">
+          <h3><i class="fa-solid fa-list-check" style="color:var(--accent-cyan);"></i> Recent Verified Transactions</h3>
+          <a href="history.html" style="font-size:0.85rem;">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="txn-list" id="recentTxnContainer">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="modal-overlay" id="qrModal">
+    <div class="glass-panel modal-content" style="text-align:center;">
+      <h3 style="margin-bottom:12px;">Receive Money via QR</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Scan this encrypted code to transfer into Alex Mercer's Real Vault.</p>
+      <div style="padding:20px; background:#fff; display:inline-block; border-radius:12px; margin-bottom:20px;">
+        <!-- Simulated QR SVG -->
+        <svg width="180" height="180" viewBox="0 0 100 100">
+          <path d="M0 0h30v30H0zM10 10h10v10H10zM70 0h30v30H70zM80 10h10v10H80zM0 70h30v30H0zM10 80h10v10H10zM40 10h20v10H40zM40 40h20v20H40zM70 70h20v20H70zM10 40h10v20H10zM80 40h10v20H80z" fill="#000"/>
+        </svg>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="document.getElementById('qrModal').classList.remove('active');">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Scan Modal -->
+  <div class="modal-overlay" id="scanCameraModal">
+    <div class="glass-panel modal-content" style="text-align:center;">
+      <h3 style="margin-bottom:12px;"><i class="fa-solid fa-camera"></i> Scan QR Code</h3>
+      <div style="height:200px; background:#000; border-radius:12px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; margin-bottom:20px;">
+        <div style="position:absolute; width:100%; height:2px; background:var(--accent-cyan); animation:scanLine 2s linear infinite;"></div>
+        <span style="color:var(--text-muted); font-size:0.9rem;">Simulating Shadow Camera Scanner...</span>
+      </div>
+      <button class="btn btn-secondary" onclick="document.getElementById('scanCameraModal').classList.remove('active');">Cancel Scan</button>
+    </div>
+  </div>
+
+  <!-- 🖐️ FINGERPRINT BIOMETRIC SENSOR MODAL -->
+  <div class="modal-overlay" id="fingerprintModal">
+    <div class="glass-panel modal-content" style="text-align:center; max-width:480px;">
+      <h3 style="margin-bottom:6px;"><i class="fa-solid fa-fingerprint" style="color:var(--accent-cyan);"></i> Fingerprint Biometric Sensor</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Place index finger on sensor or select scan profile:</p>
+
+      <div class="fingerprint-sensor-wrapper" id="sensorPad">
+        <i class="fa-solid fa-fingerprint fingerprint-icon-lg" id="fpIcon"></i>
+        <div class="fingerprint-laser-line"></div>
+      </div>
+
+      <div id="fpStatusText" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent-cyan); margin-bottom:20px;">
+        Touch Sensor to Scan Fingerprint...
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+        <button type="button" class="btn btn-secondary" id="fpScanNormal" style="font-size:0.8rem; border-color:var(--accent-cyan); color:var(--accent-cyan);">
+          <i class="fa-solid fa-check"></i> Normal Fingerprint Scan
+        </button>
+        <button type="button" class="btn btn-secondary" id="fpScanEmergency" style="font-size:0.8rem; border-color:var(--accent-red); color:var(--accent-red);">
+          <i class="fa-solid fa-triangle-exclamation"></i> Duress Fingerprint Scan
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" onclick="document.getElementById('fingerprintModal').classList.remove('active');">Close Biometrics</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

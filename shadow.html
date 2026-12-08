@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Wallet Dashboard (Decoy)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="shadow.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="profile.html" style="display:flex; align-items:center; gap:10px; color:var(--text-main);">
+        <img src="assets/avatar.png" alt="Avatar" style="width:36px; height:36px; border-radius:50%; border:1px solid var(--accent-cyan);">
+        <span class="user-name-field" style="font-size:0.9rem; font-weight:600;">Alex Mercer</span>
+      </a>
+      <a href="login.html" class="btn btn-secondary" style="padding: 8px 16px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard Container -->
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <div class="glass-panel user-profile-card">
+        <div class="avatar-wrapper">
+          <img src="assets/avatar.png" alt="User Avatar" class="user-avatar">
+          <div class="status-badge" style="background:var(--accent-cyan);" title="Standard Wallet Mode"></div>
+        </div>
+        <h3 class="user-name user-name-field">Alex Mercer</h3>
+        <div class="user-tier">Standard Digital Vault</div>
+        <div class="wallet-id-badge wallet-id-field">SHADOW-9842-1029-X</div>
+      </div>
+
+      <div class="glass-panel" style="padding:16px;">
+        <ul class="sidebar-menu">
+          <li class="menu-item active"><a href="shadow.html"><i class="fa-solid fa-chart-pie"></i> Wallet Overview</a></li>
+          <li class="menu-item"><a href="transfer.html?from=fake"><i class="fa-solid fa-paper-plane"></i> Transfer Money</a></li>
+          <li class="menu-item"><a href="fakehistory.html"><i class="fa-solid fa-clock-rotate-left"></i> Transaction History</a></li>
+          <li class="menu-item"><a href="profile.html"><i class="fa-solid fa-user-gear"></i> Account Settings</a></li>
+        </ul>
+      </div>
+
+      <!-- Decoy Notifications Box -->
+      <div class="glass-panel" style="padding:20px;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px; color:var(--accent-cyan);">
+          <i class="fa-solid fa-bell"></i>
+          <strong style="font-size:0.9rem;">Recent Alerts</strong>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
+          • Amazon transaction ₹49.99 approved.<br>
+          • Monthly e-statement ready.
+        </p>
+      </div>
+
+      <!-- Live GPS Location Telemetry Sidebar Widget -->
+      <div class="glass-panel" style="padding:16px 20px; border-color: rgba(255, 0, 85, 0.3); margin-top:16px;">
+        <div style="display:flex; align-items:center; gap:10px; color:var(--accent-red); margin-bottom:6px;">
+          <div class="live-location-dot" style="background:var(--accent-red); box-shadow:0 0 10px var(--accent-red);"></div>
+          <strong style="font-size:0.85rem;">Stealth Location Beacon</strong>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-main);" class="live-gps-coords">37.7749° N, 122.4194° W</div>
+        <div style="margin-top:6px;"><a href="#" target="_blank" class="live-gps-link" style="font-size:0.75rem; color:var(--accent-cyan);"><i class="fa-solid fa-map-location-dot"></i> SOS Map Telemetry</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-main">
+
+      <!-- Live GPS Geolocation Header Card (Fake Account Mode) -->
+      <div class="glass-panel" style="padding:16px 24px; border-color:rgba(255, 0, 85, 0.4); margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="live-location-dot" style="background:var(--accent-red); box-shadow:0 0 10px var(--accent-red);"></div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--accent-red); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Decoy Vault Stealth GPS Telemetry Active</div>
+            <div style="font-family:var(--font-mono); font-size:1.05rem; font-weight:700; color:var(--text-main);" class="live-gps-coords">37.7749° N, 122.4194° W</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="live-gps-accuracy" style="font-size:0.8rem; color:var(--accent-amber); font-weight:600;">±15m Stealth GPS</span>
+          <a href="#" target="_blank" class="live-gps-link btn btn-secondary" style="padding:6px 14px; font-size:0.8rem; border-color:var(--accent-red); color:var(--accent-red);"><i class="fa-solid fa-map-location-dot"></i> Stealth Map</a>
+          <a href="#" target="_blank" class="live-gps-directions-link btn btn-danger" style="padding:6px 14px; font-size:0.8rem;"><i class="fa-solid fa-diamond-turn-right"></i> Stealth Directions</a>
+        </div>
+      </div>
+
+      <!-- Balance Cards Row -->
+      <div class="balance-grid">
+        <!-- Decoy Balance Panel -->
+        <div class="glass-panel balance-card">
+          <div>
+            <div class="balance-header">
+              <span class="balance-label">Available Account Balance</span>
+              <button class="eye-btn" id="toggleBalanceBtn" title="Hide/Show Balance">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <!-- Decoy Balance -->
+            <div class="balance-amount" id="balanceAmount">₹1,420.50</div>
+          </div>
+
+          <div class="balance-footer">
+            <span style="color:var(--text-muted);"><i class="fa-solid fa-check-circle" style="color:var(--accent-cyan);"></i> Checked Today</span>
+            <span style="color:var(--text-muted);">Account #: <span class="account-no-field">9012-7714-3382</span></span>
+          </div>
+        </div>
+
+        <!-- 3D Card Visualizer -->
+        <div class="glass-panel virtual-card" style="background: linear-gradient(135deg, rgba(40, 50, 80, 0.4), rgba(20, 20, 40, 0.6));">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; font-size:0.9rem; letter-spacing:1px;">SHADOW STANDARD</span>
+            <i class="fa-solid fa-wifi" style="transform:rotate(90deg); color:var(--text-muted);"></i>
+          </div>
+
+          <div class="chip-icon"></div>
+
+          <div class="card-number">•••• •••• •••• 3382</div>
+
+          <div class="card-details">
+            <div>
+              <div>CARD HOLDER</div>
+              <div class="card-holder user-name-field">Alex Mercer</div>
+            </div>
+            <div>
+              <div>EXPIRES</div>
+              <div style="color:#fff; font-weight:600;">11/27</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons Grid -->
+      <div class="quick-actions" style="grid-template-columns: repeat(5, 1fr);">
+        <a href="transfer.html?from=fake" class="glass-panel glass-panel-interactive action-btn">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          <span>Transfer</span>
+        </a>
+        <div class="glass-panel glass-panel-interactive action-btn" onclick="document.getElementById('fingerprintModal').classList.add('active');">
+          <i class="fa-solid fa-fingerprint" style="color:var(--accent-red);"></i>
+          <span>Fingerprint</span>
+        </div>
+        <div class="glass-panel glass-panel-interactive action-btn" onclick="document.getElementById('qrModal').classList.add('active');">
+          <i class="fa-solid fa-qrcode"></i>
+          <span>Receive QR</span>
+        </div>
+        <div class="glass-panel glass-panel-interactive action-btn" onclick="document.getElementById('scanCameraModal').classList.add('active');">
+          <i class="fa-solid fa-camera"></i>
+          <span>Scan QR</span>
+        </div>
+        <a href="fakehistory.html" class="glass-panel glass-panel-interactive action-btn">
+          <i class="fa-solid fa-receipt"></i>
+          <span>History</span>
+        </a>
+      </div>
+
+      <!-- Decoy Transactions Section -->
+      <div>
+        <div class="section-header">
+          <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-cyan);"></i> Recent Transactions</h3>
+          <a href="fakehistory.html" style="font-size:0.85rem;">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="txn-list" id="recentTxnContainer">
+          <!-- Rendered dynamically from sw_fake_txns by script.js -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hackathon Judge Evaluator Floating Badge -->
+  <div class="judge-demo-badge" onclick="alert('DEMO STATUS:\n- Emergency PIN 1470 was entered.\n- AI Threat Detection completed.\n- Silent SOS Payload dispatched with GPS location (37.7749° N, 122.4194° W).\n- Currently displaying decoy wallet interface to attacker.');">
+    <i class="fa-solid fa-shield-virus"></i> DURESS MODE ACTIVE: Silent SOS Dispatched! (Click info)
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-overlay" id="qrModal">
+    <div class="glass-panel modal-content" style="text-align:center;">
+      <h3 style="margin-bottom:12px;">Receive Money</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Scan QR code for Alex Mercer's Digital Wallet.</p>
+      <div style="padding:20px; background:#fff; display:inline-block; border-radius:12px; margin-bottom:20px;">
+        <svg width="180" height="180" viewBox="0 0 100 100">
+          <path d="M0 0h30v30H0zM10 10h10v10H10zM70 0h30v30H70zM80 10h10v10H80zM0 70h30v30H0zM10 80h10v10H10zM40 10h20v10H40zM40 40h20v20H40zM70 70h20v20H70z" fill="#000"/>
+        </svg>
+      </div>
+      <button class="btn btn-secondary" onclick="document.getElementById('qrModal').classList.remove('active');">Close</button>
+    </div>
+  </div>
+
+  <!-- Camera Scan Modal -->
+  <div class="modal-overlay" id="scanCameraModal">
+    <div class="glass-panel modal-content" style="text-align:center;">
+      <h3 style="margin-bottom:12px;"><i class="fa-solid fa-camera"></i> Scan QR Code</h3>
+      <div style="height:200px; background:#000; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+        <span style="color:var(--text-muted); font-size:0.9rem;">Initializing Camera...</span>
+      </div>
+      <button class="btn btn-secondary" onclick="document.getElementById('scanCameraModal').classList.remove('active');">Cancel</button>
+    </div>
+  </div>
+
+  <!-- 🖐️ FINGERPRINT BIOMETRIC SENSOR MODAL -->
+  <div class="modal-overlay" id="fingerprintModal">
+    <div class="glass-panel modal-content" style="text-align:center; max-width:480px;">
+      <h3 style="margin-bottom:6px;"><i class="fa-solid fa-fingerprint" style="color:var(--accent-red);"></i> Fingerprint Biometric Sensor</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Place index finger on sensor or select scan profile:</p>
+
+      <div class="fingerprint-sensor-wrapper" id="sensorPad" style="border-color:var(--accent-red);">
+        <i class="fa-solid fa-fingerprint fingerprint-icon-lg" id="fpIcon" style="color:var(--accent-red);"></i>
+        <div class="fingerprint-laser-line" style="background:var(--accent-red); box-shadow:0 0 15px var(--accent-red);"></div>
+      </div>
+
+      <div id="fpStatusText" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent-red); margin-bottom:20px;">
+        Touch Sensor to Scan Fingerprint...
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+        <button type="button" class="btn btn-secondary" id="fpScanNormal" style="font-size:0.8rem; border-color:var(--accent-cyan); color:var(--accent-cyan);">
+          <i class="fa-solid fa-check"></i> Normal Fingerprint Scan
+        </button>
+        <button type="button" class="btn btn-secondary" id="fpScanEmergency" style="font-size:0.8rem; border-color:var(--accent-red); color:var(--accent-red);">
+          <i class="fa-solid fa-triangle-exclamation"></i> Duress Fingerprint Scan
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" onclick="document.getElementById('fingerprintModal').classList.remove('active');">Close Biometrics</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

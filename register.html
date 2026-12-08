@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Shadow Wallet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.png" alt="Shadow Wallet Logo">
+      <span>SHADOW<span class="brand-highlight">WALLET</span></span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" title="Toggle Theme"><div class="theme-toggle-knob"></div></div>
+      <a href="login.html" class="btn btn-secondary">Login</a>
+    </div>
+  </nav>
+
+  <!-- Auth Registration Container -->
+  <div class="auth-container">
+    <div class="glass-panel auth-card">
+      <div class="auth-header">
+        <img src="assets/logo.png" alt="Shadow Logo">
+        <h2 class="auth-title">Create Shadow Wallet Account</h2>
+        <p class="auth-subtitle">Initialize your dual-PIN protected digital wallet</p>
+      </div>
+
+      <form id="registerForm">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" id="regFirstName" class="form-control" placeholder="Alex" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" id="regLastName" class="form-control" placeholder="Mercer" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="alex.mercer@shadow.sec" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="regPhone" class="form-control" placeholder="+1 (555) 019-2834" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="regUsername" class="form-control" placeholder="alex" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" id="regConfirmPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <!-- Generated Wallet ID Box -->
+        <div class="form-group">
+          <label class="form-label">Generated Wallet Identifier</label>
+          <div class="wallet-id-box">
+            <span id="genWalletId">SHADOW-9842-1029-X</span>
+            <i class="fa-solid fa-shield-cat"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-glow" style="width:100%; margin-top:10px;">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have a Shadow Vault? <a href="login.html">Log In Here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
